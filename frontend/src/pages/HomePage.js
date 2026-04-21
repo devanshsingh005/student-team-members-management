@@ -5,9 +5,10 @@ function HomePage() {
     <div className="page-shell home-page">
       <div className="home-panel">
         <p className="home-label">Manage Team</p>
-        <h1 className="home-title">TEAM DEVANSH SINGH • MUKUL PARASHAR • RAHUL ARAKERI</h1>
-        <p className="home-subtitle">
-          Welcome to the TEAM DEVANSH SINGH • MUKUL PARASHAR • RAHUL ARAKERI Team Management
+        <h1 className="home-title">OUR TEAM DASHBOARD</h1>
+        <p className="home-subtitle">Devansh Singh • Mukul Parashar • Rahul Arakeri</p>
+        <p className="home-description">
+          Manage member profiles, projects, and achievements in one place.
         </p>
         <div className="home-actions">
           <Link to="/add" className="button button-primary">

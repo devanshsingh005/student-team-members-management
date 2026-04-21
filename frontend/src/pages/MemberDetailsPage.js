@@ -12,7 +12,7 @@ function MemberDetailsPage() {
   useEffect(() => {
     const fetchMember = async () => {
       try {
-        const response = await axios.get(`http://localhost:5000/api/members/${id}`);
+        const response = await axios.get(`http://localhost:5001/api/members/${id}`);
         setMember(response.data);
       } catch (requestError) {
         if (requestError.response?.status === 404) {
@@ -41,7 +41,7 @@ function MemberDetailsPage() {
             {member.image ? (
               <img
                 className="details-image"
-                src={`http://localhost:5000/uploads/${member.image}`}
+                src={`http://localhost:5001/uploads/${member.image}`}
                 alt={member.name}
               />
             ) : (

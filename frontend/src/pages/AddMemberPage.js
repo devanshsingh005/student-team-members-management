@@ -56,7 +56,7 @@ function AddMemberPage() {
     }
 
     try {
-      await axios.post('http://localhost:5000/members', payload, {
+      await axios.post('http://localhost:5001/members', payload, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }

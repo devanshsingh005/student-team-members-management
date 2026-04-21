@@ -23,7 +23,7 @@ const storage = multer.diskStorage({
 
 const upload = multer({ storage });
 
-router.post('/members', upload.single('image'), async (req, res) => {
+const createMember = async (req, res) => {
   try {
     const hobbies = req.body.hobbies
       ? req.body.hobbies
@@ -51,9 +51,9 @@ router.post('/members', upload.single('image'), async (req, res) => {
   } catch (error) {
     res.status(500).json({ message: error.message || 'Failed to add member' });
   }
-});
+};
 
-router.get('/members', async (_req, res) => {
+const getMembers = async (_req, res) => {
   try {
     const members = await Member.find({}, { name: 1, rollNumber: 1, degree: 1, image: 1 }).sort({
       createdAt: -1
@@ -71,9 +71,9 @@ router.get('/members', async (_req, res) => {
   } catch (error) {
     res.status(500).json({ message: error.message || 'Failed to fetch members' });
   }
-});
+};
 
-router.get('/members/:id', async (req, res) => {
+const getMemberById = async (req, res) => {
   try {
     const member = await Member.findById(req.params.id);
 
@@ -85,6 +85,15 @@ router.get('/members/:id', async (req, res) => {
   } catch (error) {
     return res.status(500).json({ message: error.message || 'Failed to fetch member' });
   }
-});
+};
+
+router.post('/', upload.single('image'), createMember);
+router.post('/members', upload.single('image'), createMember);
+
+router.get('/', getMembers);
+router.get('/members', getMembers);
+
+router.get('/:id', getMemberById);
+router.get('/members/:id', getMemberById);
 
 module.exports = router;

@@ -11,7 +11,7 @@ function ViewMembersPage() {
   useEffect(() => {
     const fetchMembers = async () => {
       try {
-        const response = await axios.get('http://localhost:5000/api/members');
+        const response = await axios.get('http://localhost:5001/api/members');
         setMembers(response.data);
       } catch (requestError) {
         setError(requestError.response?.data?.message || 'Failed to load members');
@@ -29,6 +29,7 @@ function ViewMembersPage() {
         <h2 className="section-title view-title">MEET OUR AMAZING TEAM</h2>
         {loading && <p className="status-text">Loading members...</p>}
         {error && <p className="status-text error-text">{error}</p>}
+        {!loading && !error && members.length === 0 && <p className="status-text">No members added yet.</p>}
         {!loading && !error && (
           <div className="members-grid">
             {members.map((member) => (
@@ -36,7 +37,7 @@ function ViewMembersPage() {
                 {member.image ? (
                   <img
                     className="member-image"
-                    src={`http://localhost:5000/uploads/${member.image}`}
+                    src={`http://localhost:5001/uploads/${member.image}`}
                     alt={member.name}
                   />
                 ) : (

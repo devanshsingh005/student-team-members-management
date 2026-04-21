@@ -6,7 +6,7 @@ const fs = require('fs');
 const memberRoutes = require('./routes/members');
 
 const app = express();
-const PORT = 5000;
+const PORT = 5001;
 const MONGO_URI = 'mongodb://localhost:27017/teamdb';
 const uploadsPath = path.join(__dirname, 'uploads');
 
@@ -31,7 +31,7 @@ mongoose
   .then(() => {
     console.log('Connected to MongoDB');
     app.listen(PORT, () => {
-      console.log('Server running on port 5000');
+      console.log(`Server running on port ${PORT}`);
     });
   })
   .catch((error) => {
